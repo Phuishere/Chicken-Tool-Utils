@@ -20,10 +20,10 @@ from selenium.common.exceptions import (
 )
 
 # Configuration
-BASE = "E:/projects/_full_fledge/Kitchen-Tools-Project"
+BASE = "."
 DOWNLOAD_DIR = os.path.join(BASE, "resources", "crawled")
-CHROME_DRIVER_PATH = "E:/projects/_full_fledge/Kitchen-Tools-Project/resources/chromedriver-win64/chromedriver.exe"
-
+CHROME_DRIVER_PATH = os.path.join(BASE, "resources\chromedriver-win64\chromedriver.exe")
+print(CHROME_DRIVER_PATH)
 SEARCH_URL = ("https://www.google.com/search?"
               "q={query}&tbm=isch") # basic Google Images query url
 
@@ -107,7 +107,7 @@ def get_images_from_google(query: str, max_scroll: int = 4, max_images: int = 10
 
                     big_img = wd.find_elements(By.CSS_SELECTOR, "img.sFlh5c.FyHeAf.iPVvYb")
                     try:
-                        src = big_img[0].get_attribute("src")
+                        src = big_img[-1].get_attribute("src")
                     except IndexError as e:
                         print(f"Out of Index Error: big_img has {len(big_img)} elements.")
                     IMAGE_URLS.add(src)
@@ -134,8 +134,8 @@ def get_images_from_google(query: str, max_scroll: int = 4, max_images: int = 10
 # Use it and download images
 if __name__ == "__main__":
     try:
-        query = "wooden spoon"
-        urls = get_images_from_google(query, max_images=400, max_scroll=10)
+        query = "kẹp gắp lẩu"
+        urls = get_images_from_google(query, max_images=400, max_scroll=15, max_non_addition=50000)
     finally:
         # 10m 45.9 for 100 images
         wd.quit()
