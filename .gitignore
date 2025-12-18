@@ -209,3 +209,7 @@ __marimo__/
 # Images
 **/**.jpg
 **/**.png
+resources/Dataset**
+resources/dataset**
+
+runs/
